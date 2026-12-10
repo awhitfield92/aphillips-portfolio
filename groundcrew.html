@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Groundcrew: Offline-First Scanning and Warehouse App | Amy Phillips</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: rebuilding a slow, online-only scanning app into an offline-first app with product locations and traceability.">
+  <meta property="og:title" content="Groundcrew: Offline-First Scanning and Warehouse App">
+  <meta property="og:description" content="Designing and building a mobile app that works in warehouse Wi-Fi dead zones, with product locations and traceability.">
+  <meta property="og:image" content="img/portfolio/groundcrew/GC-new/gc-new-capture-swing.png">
+  <link rel="icon" href="img/favicon/favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/notes.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html">Amy Phillips</a>
+      <nav aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back" href="index.html#work">&larr; All work</a>
+      <p class="cs-meta">01 &middot; Mobile app &middot; Wellcom internal project &middot; 2026</p>
+      <h1 class="display cs-title">Groundcrew: offline-first scanning for warehouse staff.</h1>
+      <p class="lead" style="max-width: 700px; font-size: 20px;">On a busy day a coordinator scans around 50 items, and the old app made them wait on every one. I redesigned and rebuilt it so scans save instantly, upload in the background and work in Wi-Fi dead zones, then added product locations and traceability.</p>
+
+      <dl class="summary">
+        <div class="t-yellow"><dt>Role</dt><dd>UX/UI designer and front-end developer</dd></div>
+        <div class="t-blue"><dt>Team</dt><dd>Me, plus one back-end developer</dd></div>
+        <div class="t-pink"><dt>Timeline</dt><dd>2 months (phase 1)</dd></div>
+        <div class="t-green"><dt>Users</dt><dd>Sample coordinators. Internal tool</dd></div>
+        <div class="t-orange"><dt>Status</dt><dd>Phase 1 launching late January 2027</dd></div>
+      </dl>
+
+      <section class="section prose split">
+          <h2 class="title">The problem</h2>
+          <p>Sample coordinators receive packages of clothing and products for client shoots, scan every item, then put it away so stylists can find it later. In a busy week one coordinator scans around 50 items a day, and a single package can hold anywhere from 1 to 15 items. The existing app made this slow and hard to trust:</p>
+          <ul>
+            <li><strong>Slow.</strong> Each scan had to finish processing before the next could start.</li>
+            <li><strong>Unreliable on the floor.</strong> Wi-Fi varies by spot in the storage room and the phones are low-cost Android devices, so the app lagged and people kept checking the screen to see whether a scan had gone through.</li>
+            <li><strong>A dead end for exceptions.</strong> When an item had no swing tag or barcode, staff had to leave the app. One account manager estimated that 30-40% of items arrive without swing tags.</li>
+            <li><strong>No record of where things went.</strong> Finding one item could take around 5 minutes, and 20 to 30+ minutes when something was missing. Each client's products are kept in separate areas, so a mix-up was a risk managed only by physical separation.</li>
+          </ul>
+          <figure class="quote-note" style="margin: 28px 0 0; max-width: 420px;">
+          <blockquote>&ldquo;Where's the chair? Is that the chair? I don't know.&rdquo;</blockquote>
+          <small>An account manager, on how items get lost</small>
+        </figure>
+        </section>
+
+      <div class="panel">
+        <p class="cap"><strong>The old app.</strong> Choose client and direction, capture the swing tag, then fill in a review form and confirm. Every item went through all three steps.</p>
+        <div class="shots">
+          <a href="img/portfolio/groundcrew/gc-old-home.png" data-fancybox="old" data-caption="Old app: choose client and direction"><img src="img/portfolio/groundcrew/gc-old-home.png" alt="Old app start screen with client dropdown and In and Out buttons" loading="lazy"></a>
+          <a href="img/portfolio/groundcrew/gc-old-capture.png" data-fancybox="old" data-caption="Old app: capture the swing tag"><img src="img/portfolio/groundcrew/gc-old-capture.png" alt="Old app camera screen capturing a swing tag" loading="lazy"></a>
+          <a href="img/portfolio/groundcrew/gc-old-review.png" data-fancybox="old" data-caption="Old app: review and confirm every item"><img src="img/portfolio/groundcrew/gc-old-review.png" alt="Old app review form with barcode, SKU, grade, channel, notes and a Confirm button" loading="lazy"></a>
+        </div>
+      </div>
+
+      <section class="section prose split">
+        <h2 class="title">How I researched it</h2>
+        <p>I spoke with warehouse staff and client account leads. I mostly asked questions, and asked people to show me their day-to-day. That included an interview with an account manager about how inventory moves through the warehouse, a conversation about how consignments arrive (from 3 to 15 boxes, plus garment bags and envelopes), and a working session with a sample coordinator on the existing app and my early concept.</p>
+        <h3 class="sub">Design brief</h3>
+        <ul>
+          <li><strong>Goal:</strong> an offline-first scanning interface with instant visual feedback and a frictionless fallback for items that can't be scanned, so the physical workflow can be smooth and continuous.</li>
+          <li><strong>Devices:</strong> lower-cost Android phones with lower-resolution cameras.</li>
+          <li><strong>Network:</strong> Wi-Fi that varies depending on where you stand in the storage room.</li>
+          <li><strong>Physical state:</strong> people are on the move, sorting items onto racks as they scan.</li>
+        </ul>
+        <h3 class="sub">Two phases</h3>
+        <p>The app is currently a one-way system: scans flow from the device into the back end. <strong>Phase 1</strong> is a set of major improvements to the existing app, and is what this case study covers. <strong>Phase 2</strong> will make it a two-way system and is planned for later.</p>
+      </section>
+
+      <section class="section split">
+        <h2 class="title">Phase 1: key decisions</h2>
+        <div class="decisions">
+          <div class="decision t-blue"><span class="meta">Decision 1</span><h3>Set it once, then scan</h3><p>Client, zone, channel and default grade are chosen once per batch and apply to every item.</p></div>
+          <div class="decision t-pink"><span class="meta">Decision 2</span><h3>Offline-first</h3><p>Every scan is saved on the device first, so it is safe with or without Wi-Fi.</p></div>
+          <div class="decision t-green"><span class="meta">Decision 3</span><h3>Scan without waiting</h3><p>Uploads and OCR run in a background queue, so scanning never pauses.</p></div>
+        </div>
+      </section>
+
+      <section class="section prose split">
+        <h3 class="sub" style="margin-top: 0;">1. Set it once, then scan</h3>
+        <p>In the old app every item needed the same details re-entered or confirmed: client, grade, channel, notes. In the new app the coordinator sets client, zone, channel and default grade once at the start of a batch and then just captures. The barcode is read live from the camera, and the grade can be changed per item with one tap.</p>
+      </section>
+      <div class="panel">
+        <p class="cap"><strong>The new app.</strong> Set up a batch once, capture, then check the details and upload status of any item.</p>
+        <div class="shots">
+          <a href="img/portfolio/groundcrew/GC-new/gc-new-home.png" data-fancybox="new" data-caption="Batch setup: choose once, applies to every item"><img src="img/portfolio/groundcrew/GC-new/gc-new-home.png" alt="New batch setup screen with client, zone, channel and default grade" loading="lazy"></a>
+          <a href="img/portfolio/groundcrew/GC-new/gc-new-capture-swing.png" data-fancybox="new" data-caption="Capture: swing tag, product and sew-in tabs"><img src="img/portfolio/groundcrew/GC-new/gc-new-capture-swing.png" alt="New capture screen with swing tag, product and sew-in tabs and a live barcode reading" loading="lazy"></a>
+          <a href="img/portfolio/groundcrew/GC-new/gc-new-detail.png" data-fancybox="new" data-caption="Item details with upload status"><img src="img/portfolio/groundcrew/GC-new/gc-new-detail.png" alt="Item detail screen showing channel, grade, zone, upload time and captured photos" loading="lazy"></a>
+        </div>
+      </div>
+
+      <section class="section prose split">
+        <h3 class="sub" style="margin-top: 0;">2. Offline-first, so every scan is saved instantly</h3>
+        <p>Each capture is written to SQLite on the device before anything touches the network, so a scan is safe whether or not there is Wi-Fi. This was the fix for the trust problem, and it is why operators no longer need to keep a separate record to check the app.</p>
+        <h3 class="sub">3. Asynchronous scanning instead of waiting for each scan to finish</h3>
+        <p>The old flow forced each scan to finish before the next. Extracting product data from a photo through Textract takes time, so I moved that work into a background queue. Staff scan continuously while uploads and OCR happen behind the scenes. I tested the behaviour early with coded prototypes that used mock APIs to simulate the OCR delay, before the real back end was ready.</p>
+        <h3 class="sub">4. A queue that shows what happened to every scan</h3>
+        <p>The queue sorts every item into <strong>In Progress</strong>, <strong>Uploaded</strong> or <strong>Failed</strong>, so a missed scan is visible straight away. The capture screen also shows a running upload count so coordinators don't have to leave it to check.</p>
+      </section>
+      <div class="panel">
+        <p class="cap">Left: capture screen. Right: queue screen.</p>
+        <div class="shots">
+          <a href="img/portfolio/groundcrew/GC-new/gc_capture_expanded.png" data-fancybox="queue"><img src="img/portfolio/groundcrew/GC-new/gc_capture_expanded.png" alt="Capture screen with expanded gallery of recent scans" loading="lazy"></a>
+          <a href="img/portfolio/groundcrew/GC-new/gc_queue.png" data-fancybox="queue"><img src="img/portfolio/groundcrew/GC-new/gc_queue.png" alt="Queue screen showing scans grouped as In Progress, Uploaded and Failed" loading="lazy"></a>
+        </div>
+      </div>
+
+      <section class="section prose split">
+        <h3 class="sub" style="margin-top: 0;">5. Designing for failure</h3>
+        <p>A scan can fail for three reasons: no network, full device memory, or an upload error. Because scanning is asynchronous, a failure can appear while the user is already on the next item, so recovery had to be quiet and escalate only when needed:</p>
+        <ul>
+          <li><strong>Automatic retries</strong> first, wherever the cause allows it, so most failures resolve without the user doing anything.</li>
+          <li><strong>Manual retry</strong> from the queue if automatic retries don't work.</li>
+          <li><strong>Rescan</strong> as the last resort.</li>
+        </ul>
+        <p>Behind this is a simple lifecycle for every item. Failed items go back into the queue on retry or reconnect, and once an item has uploaded it is cleared from the device at midnight the next day.</p>
+      </section>
+      <div class="panel panel--diagram">
+        <div class="shots">
+          <a href="img/portfolio/groundcrew/GC-new/gc-lifecycle.png" data-fancybox="lifecycle" data-caption="Item lifecycle"><img src="img/portfolio/groundcrew/GC-new/gc-lifecycle.png" alt="Diagram of an item's lifecycle: draft, queued, uploading, uploaded, purged, with failed items returning to the queue on retry" loading="lazy"></a>
+        </div>
+        <p class="cap" style="margin: 16px 0 0;">Item lifecycle: draft, queued, uploading, uploaded and purged. Failed items return to the queue on retry or reconnect.</p>
+      </div>
+
+      <section class="section prose split">
+        <h3 class="sub" style="margin-top: 0;">6. Locations, proof and traceability</h3>
+        <p>Staff and stylists struggled to find products, and the business wanted more proof of what had been received and sent. Phase 1 therefore went beyond scanning:</p>
+        <ul>
+          <li><strong>Zones.</strong> Clients' products are already kept in separate areas, so the zone is part of batch setup and can be scanned from a code. Every item is recorded with both its client and its zone, which supports the physical separation. A warehouse system behind it organises zones and locations, and a Relocate action moves items between zones by scanning the zone's QR code.</li>
+          <li><strong>More proof per item.</strong> Client managers asked for the swing tag, the product itself and the sewn-in label before an item leaves the facility, so the capture screen has a tab and running count for each. Items with no swing tag can be captured with a product photo, but this is only partly supported in this phase: the product record itself is still created in the web app.</li>
+          <li><strong>Package photos.</strong> A Delivery tab lets staff photograph a package as proof of what was sent or received.</li>
+          <li><strong>Grade and audit trail.</strong> Items are marked satisfactory or damaged as they are scanned, and each item records who captured it and when it was uploaded.</li>
+        </ul>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Testing with users</h2>
+        <p>Before testing, I walked a sample coordinator through the concept. They liked being able to record satisfactory and damaged items at the point of scanning, which replaced a separate tracking sheet, and they supported the extra auditing and traceability. They also raised the old app's slow loading, which disrupts batch scanning, and said they hoped the new capture flow would help.</p>
+        <p>I then tested the app with the people who use it: two primary operators who use the device every day, plus colleagues who use it occasionally. Each session was a short think-aloud (15 to 30 minutes). I asked them to:</p>
+        <ul>
+          <li>set up a batch of e-commerce samples for a client</li>
+          <li>capture a product that has no swing tag</li>
+          <li>mark a product as damaged</li>
+          <li>photograph a garment, spot a blurry shot and retake it</li>
+          <li>capture a package as proof of delivery</li>
+        </ul>
+        <p>I also asked how confident they were that each item had succeeded or failed. Everyone was able to find what they needed, and both groups were very happy with it. It was a clear improvement on the earlier version of the app.</p>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Design system</h2>
+        <p>I set up design tokens in Figma as primitive and semantic variables, and adapted the brand palette for high contrast and fast reading. In code I skipped heavy UI libraries and built a small set of React Native components mapped directly to those variables, so a token change in Figma has a clear path into the app.</p>
+        <img class="fullshot" src="img/portfolio/groundcrew/GC-new/token.png" alt="Groundcrew style guide showing colour, type and component tokens" loading="lazy">
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Results</h2>
+        <p>Phase 1 launches in late January 2027, so usage data is still to come. What I can say now is that after testing, the operators were happy to drop the backup spreadsheet, which was the original sign that the old app couldn't be trusted. After launch I will measure two things: how much coordinators trust that a scan has completed, and how long it takes to complete a scan.</p>
+        <h3 class="sub">What's next: Phase 2</h3>
+        <p>Phase 2 will turn Groundcrew into a two-way system. Staff will be able to handle items with missing swing tags and create products directly from the mobile app, and look up or edit product details, without going back to the web app. Phase 1 lets staff capture an item that has no swing tag, but creating the product and entering its details still happens in the web app. With an estimated 30-40% of items arriving without a tag, that is the main reason phase 2 matters. It was less urgent than fixing capture and locations, so I deliberately left it for a later phase.</p>
+        <h3 class="sub">What I learned</h3>
+        <p>I redid some of my designs and refactored my code along the way as I understood the workflow better. The main lesson is to check in with the operators more often during design work, so I catch problems earlier and rework less.</p>
+      </section>
+
+      <a class="next" href="indesign-plugin.html">
+        <div><small>Next case study</small><strong>InDesign Plugin</strong></div>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Amy Phillips. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
+  <script>Fancybox.bind("[data-fancybox]", {});</script>
+</body>
+</html>

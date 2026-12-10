@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON/YAML Form: Internal Tooling Improvement | Amy Phillips</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: a guided form template that reduced formatting errors when developers create JSON and YAML files.">
+  <meta property="og:title" content="JSON/YAML Form: Internal Tooling Improvement">
+  <meta property="og:description" content="A form-based template that cut errors in structured data files.">
+  <meta property="og:image" content="img/portfolio/formattingtool/yamljson_tool_mockup.png">
+  <link rel="icon" href="img/favicon/favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/notes.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html">Amy Phillips</a>
+      <nav aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back" href="index.html#work">&larr; All work</a>
+      <p class="cs-meta">04 &middot; Internal tool &middot; Leading financial institution &middot; 2019</p>
+      <h1 class="display cs-title">JSON/YAML form: fewer failed first deployments.</h1>
+      <p class="lead" style="max-width: 700px; font-size: 20px;">Deployments kept failing the first time because of formatting mistakes in YAML and JSON files. I built a small in-house form that creates and edits those files, so spacing and nesting are handled for you.</p>
+
+      <dl class="summary">
+        <div class="t-yellow"><dt>Role</dt><dd>Research, design, build and rollout</dd></div>
+        <div class="t-blue"><dt>Team</dt><dd>Me and a product owner</dd></div>
+        <div class="t-pink"><dt>Timeline</dt><dd>1 month</dd></div>
+        <div class="t-green"><dt>Users</dt><dd>Developers across 3 teams</dd></div>
+        <div class="t-orange"><dt>Status</dt><dd>Adopted by all three teams</dd></div>
+      </dl>
+
+      <div class="panel panel--wide">
+        <div class="shots">
+          <a href="img/portfolio/formattingtool/yamljson_tool_mockup.png" data-fancybox="tool" data-caption="The form template"><img src="img/portfolio/formattingtool/yamljson_tool_mockup.png" alt="Mockup of the JSON/YAML form template" loading="lazy"></a>
+        </div>
+        <p class="cap cap--below">The form for creating and formatting JSON and YAML.</p>
+      </div>
+
+      <section class="section prose split">
+        <h2 class="title">The problem</h2>
+        <p>Teams used YAML and JSON files to deploy APIs. Developers knew the formats, but writing and editing the files by hand was tedious and easy to get wrong. A single formatting mistake stopped the first deployment, so people were constantly redeploying. Each failure meant going through the file, finding the error and fixing it.</p>
+        <div class="quotes">
+          <figure class="quote-note"><blockquote>&ldquo;I copy from old files and just hope it works after editing&rdquo;</blockquote></figure>
+          <figure class="quote-note"><blockquote>&ldquo;It's too easy to make mistakes and hard to know where&rdquo;</blockquote></figure>
+          <figure class="quote-note"><blockquote>&ldquo;One wrong space and the whole thing breaks&rdquo;</blockquote></figure>
+        </div>
+        <p style="font-size: 14px; color: var(--muted);">Paraphrased from conversations with developers.</p>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Research</h2>
+        <p>I spoke with developers and with team leads. I also looked at the deployment reports, which showed that first deployments were failing more often than they should. I don't have the exact figures, but the pattern was clear: teams were redeploying again and again.</p>
+        <figure class="quote-note" style="margin: 28px 0 0; max-width: 560px; transform: none;"><blockquote>How might we improve the process of creating and editing JSON/YAML files to minimise errors?</blockquote></figure>
+      </section>
+
+      <section class="section split">
+        <h2 class="title">Key decisions</h2>
+        <div class="decisions">
+          <div class="decision t-blue"><span class="meta">Decision 1</span><h3>Build it in-house</h3><p>As a financial institution, they couldn't use an external or third-party tool, and getting one approved through IT would have taken too long. They also didn't want any new web services or web pages hosted, so the workaround was a Git page inside their own repository and infrastructure.</p></div>
+          <div class="decision t-pink"><span class="meta">Decision 2</span><h3>Fix structure, not content</h3><p>The values are free-form text, so I left typo correction and validation out. The form takes over only spacing and nested brackets, the parts that broke files.</p></div>
+          <div class="decision t-green"><span class="meta">Decision 3</span><h3>Create and edit</h3><p>The form outputs .yaml or .json files, and it can edit existing files as well as create new ones.</p></div>
+        </div>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Pilot and rollout</h2>
+        <p>I trialled the form with a handful of developers across two teams, to get early feedback and check that it fitted their workflows. Their first deployments went through correctly more often than before. After the pilot, the form was rolled out to all three teams.</p>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Outcome</h2>
+        <p>Before the form, only about 60-70% of first deployments succeeded. After teams started using it, I estimate that rose to about 80-95%. That meant fewer redeployments and less time spent hunting for errors, and it took a repetitive, error-prone job away from developers.</p>
+        <p style="font-size: 14px; color: var(--muted);">These figures are from memory and my own estimates, not exact measurements. The project was in 2019.</p>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">What I learned</h2>
+        <p>Financial institutions are strict about security, and they didn't want any web services or web pages hosted. The workaround was to use their own Git repository and publish the form as a Git page inside their system. Working within that constraint shaped the whole solution, and taught me to look for what a locked-down environment does allow before looking elsewhere.</p>
+      </section>
+
+      <a class="next" href="board-game.html">
+        <div><small>Next case study</small><strong>Board Game App</strong></div>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Amy Phillips. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
+  <script>Fancybox.bind("[data-fancybox]", {});</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Marquee: Redesigning a Legacy Asset Platform | Amy Phillips</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: redesigning the navigation and interface of a legacy digital asset management platform, from research and wireframes to a front-end beta.">
+  <meta property="og:title" content="Project Marquee: Redesigning a Legacy Asset Platform">
+  <meta property="og:description" content="Research, redesign and front-end build of a digital asset management platform.">
+  <meta property="og:image" content="img/portfolio/marquee/marquee-designs.png">
+  <link rel="icon" href="img/favicon/favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/notes.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html">Amy Phillips</a>
+      <nav aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back" href="index.html#work">&larr; All work</a>
+      <p class="cs-meta">03 &middot; SaaS &middot; Wellcom internal project &middot; 2023</p>
+      <h1 class="display cs-title">Project Marquee: rebuilding a platform around what people actually use.</h1>
+      <p class="lead" style="max-width: 700px; font-size: 20px;">A legacy digital asset management platform had grown cluttered and hard to navigate. I led the research, redesigned the navigation and interface, and built the front end of the replacement through to a deployable beta.</p>
+
+      <dl class="summary">
+        <div class="t-yellow"><dt>Role</dt><dd>UX/UI designer and front-end developer, roughly half and half</dd></div>
+        <div class="t-blue"><dt>Team</dt><dd>Me, one back-end developer and a product owner</dd></div>
+        <div class="t-pink"><dt>Timeline</dt><dd>About 6 months to a deployable beta</dd></div>
+        <div class="t-green"><dt>Users</dt><dd>About 8 mostly internal users</dd></div>
+        <div class="t-orange"><dt>Status</dt><dd>Designs approved, build started. Not fully rolled out</dd></div>
+      </dl>
+
+      <div class="panel panel--wide">
+        <div class="shots">
+          <a href="img/portfolio/marquee/marquee-designs.png" data-fancybox="designs" data-caption="The redesigned platform"><img src="img/portfolio/marquee/marquee-designs.png" alt="Several screens from the redesigned Marquee interface" loading="lazy"></a>
+          <a href="img/portfolio/marquee/marquee-advanced-search.png" data-fancybox="designs" data-caption="Advanced search" style="display: none;"></a>
+          <a href="img/portfolio/marquee/marquee-latest-assets.png" data-fancybox="designs" data-caption="Latest assets" style="display: none;"></a>
+          <a href="img/portfolio/marquee/marquee-create-asset.png" data-fancybox="designs" data-caption="Create asset" style="display: none;"></a>
+          <a href="img/portfolio/marquee/marquee-create-offer.png" data-fancybox="designs" data-caption="Create offer" style="display: none;"></a>
+        </div>
+        <p class="cap cap--below">The redesigned platform. Click to browse more screens.</p>
+      </div>
+
+      <section class="section prose split">
+        <h2 class="title">The problem</h2>
+        <p>The platform is essentially a digital asset manager. People upload assets and images, then create products, documents and offers from them. Over the years it had accumulated menus, tabs and options, and users described it as complex, clunky and old.</p>
+        <div class="quotes">
+        <figure class="quote-note"><blockquote>&ldquo;Why are there so many menus&rdquo;</blockquote></figure>
+        <figure class="quote-note"><blockquote>&ldquo;It feels clunky and old&rdquo;</blockquote></figure>
+        <figure class="quote-note"><blockquote>&ldquo;It's too complex&rdquo;</blockquote></figure>
+      </div>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">What the research showed</h2>
+        <p>I spoke with about eight people, mostly internal: account managers, support operations staff and designers who used the platform for different things. I also worked with the support team on recurring pain points and requests. Three findings shaped the redesign:</p>
+        <ul>
+          <li><strong>Most of the interface was unused.</strong> A single product screen had 15 tabs, and people regularly used two of them. Users weren't using more than half of the tabs and options available.</li>
+          <li><strong>Some features weren't finished.</strong> A few unfinished features were visible to users. They were never used or even noticed.</li>
+          <li><strong>The navigation had no clear order.</strong> There were menus that people never touched and didn't know the purpose of.</li>
+        </ul>
+      </section>
+      <div class="panel panel--wide">
+        <p class="cap"><strong>The old platform.</strong> A crowded asset search, a Create menu with five options, and a product screen with 15 tabs.</p>
+        <div class="shots">
+          <a href="img/portfolio/marquee/legacy-search.png" data-fancybox="legacy" data-caption="Old platform: asset search and Create New menu"><img src="img/portfolio/marquee/legacy-search.png" alt="Old asset search screen with the Create New menu open" loading="lazy"></a>
+          <a href="img/portfolio/marquee/legacy-maintain.png" data-fancybox="legacy" data-caption="Old platform: a product screen with 15 tabs"><img src="img/portfolio/marquee/legacy-maintain.png" alt="Old product maintenance screen with 15 tabs" loading="lazy"></a>
+          <a href="img/portfolio/marquee/legacy-create-media.png" data-fancybox="legacy" data-caption="Old platform: create media" style="display: none;"></a>
+        </div>
+      </div>
+
+      <section class="section prose split">
+        <h2 class="title">Framing the problem</h2>
+        <p>I worked with stakeholders, the product owner, developers and users to agree goals and priorities, and ran design workshops on new interaction patterns. The question that guided the work was:</p>
+        <figure class="quote-note" style="margin: 28px 0 0; max-width: 560px; transform: none;"><blockquote>How might we modernise the legacy SaaS interface to improve usability without disrupting existing workflows?</blockquote></figure>
+      </section>
+
+      <section class="section split">
+        <h2 class="title">Key decisions</h2>
+        <div class="decisions">
+          <div class="decision t-blue"><span class="meta">Decision 1</span><h3>Rebuild the navigation</h3><p>The whole navigation and its menus were redone around what people actually use, instead of what the old system happened to contain.</p></div>
+          <div class="decision t-pink"><span class="meta">Decision 2</span><h3>Remove what nobody used</h3><p>Unfinished and unused options came out of view, so people no longer have to work around them.</p></div>
+          <div class="decision t-green"><span class="meta">Decision 3</span><h3>Don't copy another product</h3><p>Some stakeholders wanted the design to resemble another product. I tested it, and it had the same problems, so I didn't follow it.</p></div>
+        </div>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">From wireframes to a working beta</h2>
+        <p>I started with low-fidelity wireframes to explore layouts, navigation structures and content hierarchy, with the aim of matching how people think about their tasks. Once those were validated, I produced high-fidelity designs in Adobe XD and built interactive prototypes of the key workflows. These supported developer handoff.</p>
+        <p>I then built the front end in React, working closely with the back-end developer on feasibility and implementation. It took about six months to reach a deployable beta.</p>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Testing and iteration</h2>
+        <p>I tested the low-fidelity prototypes first, then the high-fidelity designs, with a select few of the platform's users. Each round fed back into the design.</p>
+        <p>I explored different menu locations, comparing a full-width top navigation with a split 50/50 layout where the image and the tabs shared a column.</p>
+        <h3 class="sub">What I tested</h3>
+        <ul>
+          <li><span>Round 1, low-fidelity wireframes, 3 people: could they find and start the core tasks (upload an asset, create a product, create an offer)?</span></li>
+          <li><span>Round 2, high-fidelity prototype, 4 people: the same tasks, plus finding a specific asset using search.</span></li>
+          <li><span>The other product stakeholders suggested, 3 people: the same tasks, to see whether copying it would help.</span></li>
+        </ul>
+        <h3 class="sub">What changed because of it</h3>
+        <ul>
+          <li>1 of 4 people couldn't find where to create an offer, so I moved Create into the top bar.</li>
+          <li>In round 1 the menu tabs sat in a column beside the image, and people had trouble reading them. In round 2 I moved them into a full-width bar across the top of the panel.</li>
+          </ul>
+        <p>By round 2, 3 of 4 people completed every task without help.</p>
+      </section>
+      <div class="panel panel--wide">
+        <p class="cap"><strong>Left:</strong> round 1, with the tabs sharing a column with the image. <strong>Right:</strong> round 2, with a full-width tab bar across the top.</p>
+        <div class="shots">
+          <a href="img/portfolio/marquee/marquee-popup-round1.png" data-fancybox="menu" data-caption="Round 1: tabs beside the image"><img src="img/portfolio/marquee/marquee-popup-round1.png" alt="Asset detail popup in round 1, with the menu tabs sharing a column with the image" loading="lazy"></a>
+          <a href="img/portfolio/marquee/marquee-popup-round2.png" data-fancybox="menu" data-caption="Round 2: full-width tab bar"><img src="img/portfolio/marquee/marquee-popup-round2.png" alt="Asset detail panel in round 2, with a full-width tab bar across the top" loading="lazy"></a>
+        </div>
+      </div>
+
+      <section class="section prose split">
+        <h2 class="title">Outcome</h2>
+        <p>The designs were approved and development began, and I took the front end to a deployable beta. The platform was never fully rolled out because of changes in the business, so I don't have usage results to share. What the project gave me is end-to-end experience of redesigning and building a large legacy product, and clear evidence for each decision.</p>
+        <h3 class="sub">What I learned</h3>
+        <p>Evidence beats opinion. Stakeholders wanted the design to resemble another product, but testing showed that users struggled with it just as much. That settled a debate that opinions couldn't, so I now try to put a quick test in front of a disagreement before arguing about it.</p>
+        <p>Doing half the work in design and half in code meant I caught feasibility problems early, while a design could still change. Understanding what is technically possible is an advantage: it keeps my designs buildable, and anything I'm unsure about I check with the developers before committing to it.</p>
+      </section>
+
+      <a class="next" href="yaml-template.html">
+        <div><small>Next case study</small><strong>JSON/YAML Form</strong></div>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Amy Phillips. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
+  <script>Fancybox.bind("[data-fancybox]", {});</script>
+</body>
+</html>

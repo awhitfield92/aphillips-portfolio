@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>InDesign Production and Resizing Plugin (MVP) | Amy Phillips</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case study: an Adobe InDesign plugin that generates localised, resized layout variations from a spreadsheet, replacing hours of manual duplication.">
+  <meta property="og:title" content="InDesign Production and Resizing Plugin (MVP)">
+  <meta property="og:description" content="An Adobe UXP plugin that turns a spreadsheet and a master layout into localised, resized variations.">
+  <meta property="og:image" content="img/portfolio/plugin/id_master.png">
+  <link rel="icon" href="img/favicon/favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/notes.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html">Amy Phillips</a>
+      <nav aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back" href="index.html#work">&larr; All work</a>
+      <p class="cs-meta">02 &middot; Plugin &middot; Wellcom internal project &middot; 2026</p>
+      <h1 class="display cs-title">InDesign plugin: one spreadsheet, dozens of layouts.</h1>
+      <p class="lead" style="max-width: 700px; font-size: 20px;">Designers were duplicating master files, resizing them for every format and copy-pasting localised text and images into each one. I designed and built an InDesign plugin that generates the variations from a spreadsheet.</p>
+
+      <dl class="summary">
+        <div class="t-yellow"><dt>Role</dt><dd>UX/UI designer and front-end developer</dd></div>
+        <div class="t-blue"><dt>Team</dt><dd>Me, one other developer and a product owner</dd></div>
+        <div class="t-pink"><dt>Timeline</dt><dd>2 months</dd></div>
+        <div class="t-green"><dt>Users</dt><dd>Internal staff designers who work with the client</dd></div>
+        <div class="t-orange"><dt>Status</dt><dd>MVP, not yet used on a real campaign</dd></div>
+      </dl>
+
+      <div class="panel panel--wide">
+        <div class="shots">
+          <a href="img/portfolio/plugin/id_master.png" data-fancybox="plugin" data-caption="The plugin inside InDesign"><img src="img/portfolio/plugin/id_master.png" alt="Overview of the InDesign automated production plugin interface" loading="lazy"></a>
+        </div>
+      </div>
+
+      <section class="section prose split">
+        <h2 class="title">The problem</h2>
+        <p>The production design team was bogged down by highly repetitive layout tasks. For localised campaigns, such as regional collateral with unique location names and images, designers had to duplicate master files, resize them into several aspect ratios and carefully copy-paste localised assets into every variation. The work was time-consuming and easy to get wrong.</p>
+        <p>When I talked to the designers, two things stood out. They had to create each file by hand, and many of the offers were repeats that differed only in their text. That repetition was the opportunity.</p>
+        <p>The scale made it worse: for the target client, a campaign needs at least five variations for each state.</p>
+      </section>
+
+      <section class="section split">
+        <h2 class="title">How it works</h2>
+        <p class="prose" style="max-width: 680px; margin: 16px 0 0; font-size: 18px; line-height: 1.65; color: var(--soft);">The designer stays in charge of the master layouts. The plugin takes over the repetitive part.</p>
+        <div class="decisions">
+          <div class="decision t-blue"><span class="meta">Step 1</span><h3>Drop in a spreadsheet</h3><p>An Excel file holds the localised copy, data such as heading, subheading and logo, target dimensions, and file paths for images.</p></div>
+          <div class="decision t-pink"><span class="meta">Step 2</span><h3>Tag the master layouts</h3><p>Designers prepare masters (for example one landscape and one portrait) and tag text and image frames in InDesign's layers panel.</p></div>
+          <div class="decision t-green"><span class="meta">Step 3</span><h3>Generate</h3><p>The plugin maps the data to the tagged layers, pulls the right images from the local folders and builds every variation.</p></div>
+        </div>
+      </section>
+      <div class="panel panel--wide">
+        <div class="shots">
+          <a href="img/portfolio/plugin/id-flow.svg" data-fancybox="plugin" data-caption="How the plugin works"><img src="img/portfolio/plugin/id-flow.svg" alt="Flow: a spreadsheet and tagged master layouts feed the plugin, which maps the data to layers, fits text and reflows the layout, then generates the variations" loading="lazy"></a>
+        </div>
+        <p class="cap cap--below">The flow from brief to finished variations.</p>
+      </div>
+      <div class="panel panel--wide">
+        <p class="cap"><strong>Left:</strong> spreadsheet data dropped into the plugin. <strong>Right:</strong> frames tagged in InDesign's layers panel.</p>
+        <div class="shots">
+          <a href="img/portfolio/plugin/id_datasheet.png" data-fancybox="plugin" data-caption="Spreadsheet data ingestion"><img src="img/portfolio/plugin/id_datasheet.png" alt="Plugin interface displaying dragged-and-dropped spreadsheet data" loading="lazy"></a>
+          <a href="img/portfolio/plugin/id_tagging.png" data-fancybox="plugin" data-caption="Layer tagging"><img src="img/portfolio/plugin/id_tagging.png" alt="InDesign layers panel showing manual setup and layer tagging" loading="lazy"></a>
+        </div>
+      </div>
+      <section class="section prose split">
+        <h2 class="title">Two choices behind it</h2>
+        <h3 class="sub" style="margin-top: 16px;">A spreadsheet as the input</h3>
+        <p>Clients often send briefs and data as spreadsheets, so that was the format designers already had. Technical and security restrictions also ruled out connecting to online sources for now. I explored Google Sheets and left it for a later phase.</p>
+        <h3 class="sub">Layer tagging to mark what changes</h3>
+        <p>Tagging frames in InDesign's layers panel was the easiest way to batch the work and replace text.</p>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Making layouts survive resizing</h2>
+        <p>The hardest part was keeping layouts intact when the dimensions change drastically. InDesign's native Auto Layout wasn't enough on its own, so I wrote custom logic in the plugin that calculates X/Y coordinates and scaling for every element. It stops text boxes clipping when the copy length changes, and makes the surrounding elements and images reflow while keeping their relative margins within the new boundaries.</p>
+        <p>For text, each bounding box has a set size. The logic loops through text sizes and stops at the first one where the text fits and no longer overflows, so a long location name shrinks to fit instead of spilling out.</p>
+      </section>
+      <div class="panel panel--wide">
+        <p class="cap"><strong>Left:</strong> a layout before adjustment. <strong>Right:</strong> after the plugin recalculates it for a new size and aspect ratio.</p>
+        <div class="shots">
+          <a href="img/portfolio/plugin/id_adapt_01.png" data-fancybox="plugin" data-caption="Before"><img src="img/portfolio/plugin/id_adapt_01.png" alt="InDesign document before algorithmic layout and scaling adjustment" loading="lazy"></a>
+          <a href="img/portfolio/plugin/id_adapt_03.png" data-fancybox="plugin" data-caption="After"><img src="img/portfolio/plugin/id_adapt_03.png" alt="InDesign document after dynamic reflow for new dimensions and aspect ratio" loading="lazy"></a>
+        </div>
+      </div>
+
+      <section class="section prose split">
+        <h2 class="title">MVP scope and what's next</h2>
+        <p>As an MVP, the goal was to prove the workflow and cut immediate manual effort, so I scoped out the complex parts on purpose.</p>
+        <div class="decisions" style="grid-template-columns: 1fr; margin-top: 28px;">
+          <div class="decision t-yellow"><span class="meta">Data and security</span><h3>Local Excel first</h3><p>Google Sheets integration was deferred so that proper OAuth and security could be set up later. Local Excel files were a secure workaround.</p></div>
+          <div class="decision t-orange"><span class="meta">State</span><h3>Settings last one session</h3><p>Without a database, layer mapping and configuration aren't remembered between sessions.</p></div>
+          <div class="decision t-green"><span class="meta">Next</span><h3>Phase 2</h3><p>A dedicated panel in the React UI to replace manual layer tagging, persistent storage for preferences, and the Google Sheets integration.</p></div>
+        </div>
+      </section>
+
+      <section class="section prose split">
+        <h2 class="title">Results</h2>
+        <p>I estimate the plugin increases a designer's speed by about 30%. That is an estimate, not a measured result, because it has not been used on a real campaign yet. When designers tried it, they were happy to use it. The next step is a real campaign, where I can measure the actual time saved.</p>
+        <h3 class="sub">What I learned</h3>
+        <p>An InDesign plugin panel is not a full browser, so the design had to work within the limits of what it supports. I could only use certain CSS styles, so the design had to be built around those limits.</p>
+      </section>
+
+      <a class="next" href="marquee.html">
+        <div><small>Next case study</small><strong>Project Marquee</strong></div>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Amy Phillips. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
+  <script>Fancybox.bind("[data-fancybox]", {});</script>
+</body>
+</html>
