@@ -44,7 +44,7 @@
           <ul>
             <li><strong>Slow.</strong> Each scan had to finish processing before the next could start.</li>
             <li><strong>Unreliable on the floor.</strong> Wi-Fi varies by spot in the storage room and the phones are low-cost Android devices, so the app lagged and people kept checking the screen to see whether a scan had gone through.</li>
-            <li><strong>A dead end for exceptions.</strong> When an item had no swing tag or barcode, staff had to leave the app. One account manager estimated that 30-40% of items arrive without swing tags.</li>
+            <li><strong>A dead end for exceptions.</strong> When an item had no swing tag or barcode, staff had to leave the app. These cases were the exception, about 1 to 5 items a day, but each one pulled the operator out of their flow.</li>
             <li><strong>No record of where things went.</strong> Finding one item could take around 5 minutes, and 20 to 30+ minutes when something was missing. Each client's products are kept in separate areas, so a mix-up was a risk managed only by physical separation.</li>
           </ul>
           <figure class="quote-note" style="margin: 28px 0 0; max-width: 420px;">
@@ -74,6 +74,17 @@
         </ul>
         <h3 class="sub">Two phases</h3>
         <p>The app is currently a one-way system: scans flow from the device into the back end. <strong>Phase 1</strong> is a set of major improvements to the existing app, and is what this case study covers. <strong>Phase 2</strong> will make it a two-way system and is planned for later.</p>
+      </section>
+
+      <section class="section split">
+        <h2 class="title">Three use cases</h2>
+        <p class="prose" style="max-width: 680px; margin: 16px 0 0; font-size: 18px; line-height: 1.65; color: var(--soft);">Not every item arrives the same way. Operators deal with three situations:</p>
+        <div class="decisions">
+          <div class="decision t-blue"><span class="meta">Use case 1</span><h3>Swing tag or barcode</h3><p>The product has a swing tag and/or a barcode. The operator scans it and moves on. This is the main path.</p></div>
+          <div class="decision t-pink"><span class="meta">Use case 2</span><h3>A key code</h3><p>The product has a larger swing tag with a key code, which the operator enters into the web application.</p></div>
+          <div class="decision t-orange"><span class="meta">Use case 3</span><h3>Nothing to scan</h3><p>The product arrives with nothing, so the operator follows up with the client to get more information.</p></div>
+        </div>
+        <p class="prose" style="max-width: 680px; margin: 24px 0 0; font-size: 18px; line-height: 1.65; color: var(--soft);">Use cases 2 and 3 are the exceptions, roughly 1 to 5 items a day. Phase 1 is built around making use case 1 fast and reliable. For the other two, the app can still capture photos of the product, but entering the key code or creating the product still happens in the web app. That is what phase 2 addresses.</p>
       </section>
 
       <section class="section split">
@@ -166,7 +177,7 @@
         <h2 class="title">Results</h2>
         <p>Phase 1 launches in late January 2027, so usage data is still to come. What I can say now is that after testing, the operators were happy to drop the backup spreadsheet, which was the original sign that the old app couldn't be trusted. After launch I will measure two things: how much coordinators trust that a scan has completed, and how long it takes to complete a scan.</p>
         <h3 class="sub">What's next: Phase 2</h3>
-        <p>Phase 2 will turn Groundcrew into a two-way system. Staff will be able to handle items with missing swing tags and create products directly from the mobile app, and look up or edit product details, without going back to the web app. Phase 1 lets staff capture an item that has no swing tag, but creating the product and entering its details still happens in the web app. With an estimated 30-40% of items arriving without a tag, that is the main reason phase 2 matters. It was less urgent than fixing capture and locations, so I deliberately left it for a later phase.</p>
+        <p>Phase 2 will turn Groundcrew into a two-way system. Staff will be able to handle items with missing swing tags and create products directly from the mobile app, and look up or edit product details, without going back to the web app. That covers use cases 2 and 3: today the operator has to leave the app to enter a key code or create a product. Those cases are only about 1 to 5 items a day, so they were less urgent than making the main path fast and reliable, and I deliberately left them for a later phase.</p>
         <h3 class="sub">What I learned</h3>
         <p>I redid some of my designs and refactored my code along the way as I understood the workflow better. The main lesson is to check in with the operators more often during design work, so I catch problems earlier and rework less.</p>
       </section>
